@@ -386,6 +386,11 @@
     .memory-photo {
       position: sticky;
       top: 28px;
+      margin: 0;
+    }
+
+    .memory-photo-frame {
+      position: relative;
       overflow: hidden;
       min-height: 430px;
       border: 1px solid rgba(104, 68, 155, .17);
@@ -394,7 +399,7 @@
       box-shadow: 0 22px 55px rgba(55, 40, 73, .1);
     }
 
-    .memory-photo img {
+    .memory-photo-image {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -404,7 +409,7 @@
       transition: opacity .25s ease;
     }
 
-    .memory-photo.has-photo img { opacity: 1; }
+    .memory-photo.has-photo .memory-photo-image { opacity: 1; }
 
     .photo-placeholder {
       position: absolute;
@@ -422,6 +427,15 @@
     .photo-placeholder-icon { font-size: 3rem; line-height: 1; }
     .photo-placeholder strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; }
     .photo-placeholder span:last-child { max-width: 260px; color: var(--muted); font-size: .88rem; }
+
+    .memory-photo-caption {
+      margin: 12px 4px 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: .95rem;
+      font-style: italic;
+      text-align: center;
+    }
 
     .memory-timeline {
       position: relative;
@@ -618,7 +632,8 @@
       .reason { min-height: 0; padding: 22px; }
       .reason-number { margin-bottom: 12px; }
       .memories-layout { grid-template-columns: 1fr; gap: 38px; }
-      .memory-photo { position: relative; top: auto; min-height: min(112vw, 440px); }
+      .memory-photo { position: relative; top: auto; }
+      .memory-photo-frame { min-height: min(112vw, 440px); }
       .memory-timeline { gap: 25px; }
       .wish-card { grid-template-columns: 1fr; }
       .wish-button { justify-self: start; }
@@ -743,12 +758,15 @@
 
         <div class="memories-layout">
           <figure class="memory-photo" id="memory-photo">
-            <img id="memory-photo-image" alt="Foto kenangan Wilda dan aku" loading="lazy">
-            <figcaption class="photo-placeholder">
-              <span class="photo-placeholder-icon" aria-hidden="true">♡</span>
-              <strong>Foto kenangan kita</strong>
-              <span>Tambahkan <code>foto-kita-1.webp</code> di folder yang sama dengan index.html.</span>
-            </figcaption>
+            <div class="memory-photo-frame">
+              <img class="memory-photo-image" id="memory-photo-image" alt="Foto kenangan Wilda dan aku" loading="lazy">
+              <div class="photo-placeholder">
+                <span class="photo-placeholder-icon" aria-hidden="true">♡</span>
+                <strong>Foto kenangan kita</strong>
+                <span>Tambahkan <code>foto-kita-1.webp</code> di folder yang sama dengan index.html.</span>
+              </div>
+            </div>
+            <figcaption class="memory-photo-caption">Ini adalah foto hari pertama kita berada di benang yang sama.</figcaption>
           </figure>
 
           <div class="memory-timeline">
